@@ -172,7 +172,13 @@
             margin-bottom: 40px;
         }
 
-        .modal-close {
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
@@ -180,14 +186,17 @@
             border-radius: 25px;
             font-size: 1.1rem;
             cursor: pointer;
-            display: block;
-            margin: 0 auto;
             transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
-        .modal-close:hover {
+        .modal-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-btn.next {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         }
 
         /* Animations */
@@ -306,7 +315,10 @@
             <div class="modal-icon" id="modalIcon">🎊</div>
             <div class="modal-title" id="modalTitle">Your Question</div>
             <div class="modal-question" id="modalQuestion"></div>
-            <button class="modal-close" onclick="closeModal()">Close</button>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="closeModal()">Close</button>
+                <button class="modal-btn next" onclick="drawNextQuestion()">Next</button>
+            </div>
         </div>
     </div>
 
@@ -369,12 +381,16 @@
 
         // Keep track of used questions for each box
         const usedQuestions = [[], [], []];
+        
+        // Track the current box being used
+        let currentBoxIndex = null;
 
         /**
          * Draw a random question from the specified box
          * @param {number} boxIndex - Index of the box (0, 1, or 2)
          */
         function drawQuestion(boxIndex) {
+            currentBoxIndex = boxIndex;
             const box = boxes[boxIndex];
             const availableQuestions = box.questions.filter((_, index) => 
                 !usedQuestions[boxIndex].includes(index)
@@ -421,10 +437,47 @@
         }
 
         /**
+         * Draw the next question from the current box
+         */
+        function drawNextQuestion() {
+            if (currentBoxIndex === null) return;
+            
+            const box = boxes[currentBoxIndex];
+            const availableQuestions = box.questions.filter((_, index) => 
+                !usedQuestions[currentBoxIndex].includes(index)
+            );
+
+            // If all questions have been used, reset the used questions list
+            if (availableQuestions.length === 0) {
+                usedQuestions[currentBoxIndex] = [];
+                availableQuestions.push(...box.questions);
+            }
+
+            // Select a random question from available ones
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            const selectedQuestion = availableQuestions[randomIndex];
+            
+            // Mark this question as used
+            const originalIndex = box.questions.indexOf(selectedQuestion);
+            usedQuestions[currentBoxIndex].push(originalIndex);
+
+            // Update modal content with animation
+            const modalContent = document.querySelector('.modal-content');
+            modalContent.style.animation = 'none';
+            setTimeout(() => {
+                modalContent.style.animation = 'zoomIn 0.5s ease';
+                document.getElementById('modalIcon').textContent = box.icon;
+                document.getElementById('modalTitle').textContent = box.title;
+                document.getElementById('modalQuestion').textContent = selectedQuestion;
+            }, 50);
+        }
+
+        /**
          * Close the modal
          */
         function closeModal() {
             document.getElementById('modal').style.display = 'none';
+            currentBoxIndex = null;
         }
 
         // Close modal when clicking outside of modal content

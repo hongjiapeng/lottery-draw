@@ -2,6 +2,12 @@
 
 An interactive lottery draw web application with three mystery boxes, each containing different types of questions. Perfect for team building activities, icebreakers, and fun group interactions!
 
+## 🌐 Online Demo
+
+**[▶️ Click here to play online!](https://htmlpreview.github.io/?https://github.com/hongjiapeng/lottery-draw/blob/master/lottery.html)**
+
+No installation required - just open and start drawing!
+
 ## ✨ Features
 
 - **Three Question Categories:**
@@ -26,10 +32,15 @@ An interactive lottery draw web application with three mystery boxes, each conta
 
 ## 🚀 Usage
 
-1. Open `lottery.html` in any modern web browser
-2. Click on any of the three boxes to draw a question
-3. Use the "Next" button to continue drawing from the same box
-4. Use the "Close" button to return to the main screen
+**Option 1: Play Online**
+- Simply click the online demo link above - no download needed!
+
+**Option 2: Download and Use Locally**
+1. Download `lottery.html` from this repository
+2. Open it in any modern web browser
+3. Click on any of the three boxes to draw a question
+4. Use the "Next" button to continue drawing from the same box
+5. Use the "Close" button to return to the main screen
 
 ## 🎨 Responsive Design
 

@@ -147,6 +147,7 @@
             box-shadow: 0 30px 90px rgba(0,0,0,0.5);
             animation: zoomIn 0.5s ease;
             position: relative;
+            transition: height 0.3s ease;
         }
 
         .modal-icon {
@@ -484,6 +485,11 @@
             const questionElement = document.getElementById('modalQuestion');
             const iconElement = document.getElementById('modalIcon');
             const titleElement = document.getElementById('modalTitle');
+            const modalContent = document.querySelector('.modal-content');
+            
+            // Lock the current height to prevent jumping
+            const currentHeight = modalContent.offsetHeight;
+            modalContent.style.height = currentHeight + 'px';
             
             // Add fade out effect
             questionElement.classList.add('question-updating');
@@ -496,16 +502,28 @@
                 document.getElementById('modalTitle').textContent = box.title;
                 document.getElementById('modalQuestion').textContent = selectedQuestion;
                 
+                // Calculate new height after content update
+                modalContent.style.height = 'auto';
+                const newHeight = modalContent.offsetHeight;
+                modalContent.style.height = currentHeight + 'px';
+                
+                // Trigger reflow
+                modalContent.offsetHeight;
+                
+                // Animate to new height
+                modalContent.style.height = newHeight + 'px';
+                
                 // Remove fade out class and add fade in class
                 questionElement.classList.remove('question-updating');
                 iconElement.classList.remove('question-updating');
                 questionElement.classList.add('question-updated');
                 iconElement.classList.add('question-updated');
                 
-                // Remove fade in class after animation completes
+                // Remove fade in class and height lock after animation completes
                 setTimeout(() => {
                     questionElement.classList.remove('question-updated');
                     iconElement.classList.remove('question-updated');
+                    modalContent.style.height = 'auto';
                 }, 300);
             }, 200);
         }

@@ -242,6 +242,25 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Smooth content update animation */
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes fadeInContent {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-updating {
+            animation: fadeOut 0.2s ease;
+        }
+
+        .question-updated {
+            animation: fadeInContent 0.3s ease;
+        }
+
         /* Drawing animation */
         .drawing {
             animation: shake 0.5s ease;
@@ -461,15 +480,34 @@
             const originalIndex = box.questions.indexOf(selectedQuestion);
             usedQuestions[currentBoxIndex].push(originalIndex);
 
-            // Update modal content with animation
-            const modalContent = document.querySelector('.modal-content');
-            modalContent.style.animation = 'none';
+            // Smooth content update with fade animation
+            const questionElement = document.getElementById('modalQuestion');
+            const iconElement = document.getElementById('modalIcon');
+            const titleElement = document.getElementById('modalTitle');
+            
+            // Add fade out effect
+            questionElement.classList.add('question-updating');
+            iconElement.classList.add('question-updating');
+            
+            // Wait for fade out animation to complete, then update content
             setTimeout(() => {
-                modalContent.style.animation = 'zoomIn 0.5s ease';
+                // Update content
                 document.getElementById('modalIcon').textContent = box.icon;
                 document.getElementById('modalTitle').textContent = box.title;
                 document.getElementById('modalQuestion').textContent = selectedQuestion;
-            }, 50);
+                
+                // Remove fade out class and add fade in class
+                questionElement.classList.remove('question-updating');
+                iconElement.classList.remove('question-updating');
+                questionElement.classList.add('question-updated');
+                iconElement.classList.add('question-updated');
+                
+                // Remove fade in class after animation completes
+                setTimeout(() => {
+                    questionElement.classList.remove('question-updated');
+                    iconElement.classList.remove('question-updated');
+                }, 300);
+            }, 200);
         }
 
         /**
